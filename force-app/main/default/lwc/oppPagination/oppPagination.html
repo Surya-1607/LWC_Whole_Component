@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Opportunities pagination">
+        <template lwc:if={opportunities}>
+            <lightning-datatable
+                data={opportunities}
+                columns={columns}
+                key-field="Id"
+                draft-values={draftValues}
+                onsave = {onsaveHandler}
+                
+            ></lightning-datatable>
+            <lightning-button label="Next Page" onclick={nextPageHandler}></lightning-button>
+            <lightning-button label="Previuos Page" onclick={previousPageHandler} disabled={isPreviousDisabled}></lightning-button>
+        </template>
+    </lightning-card>
+</template>

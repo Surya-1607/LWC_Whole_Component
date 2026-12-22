@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title="LWC Component" icon-name="custom:custom37">
+    <h1 class="slds-p-left_large">{greeting}, Welcome to LWC</h1>
+    <lightning-button label="Change Greeting" varient="success" slot="actions" onclick={handleButtonClick}></lightning-button>
+    <div class="slds-p-around_large">
+    <lightning-input placeholder="Enter your text" onkeyup={handleInputEvent}></lightning-input>
+    <h2>Typed Text: {textValue}</h2>
+    </div>
+</lightning-card>
+</template>

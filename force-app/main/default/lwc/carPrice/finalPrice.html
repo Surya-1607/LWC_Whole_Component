@@ -1,0 +1,13 @@
+<template>
+    <lightning-card  title="Final Price">
+        <lightning-button label="Return" slot="actions" onclick={returnMainPage}></lightning-button>
+        <p class="slds-p-horizontal_small">
+            Car: {value}<br>
+            Variant: {carVariant}<br>
+            Off-Road Price: {offRoadPrice}<br>
+            Govt Tax and Charges: 18%<br>
+
+            Final Price: {finalPrice}
+        </p>
+    </lightning-card>
+</template>

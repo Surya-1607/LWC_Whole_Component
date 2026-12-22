@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title="Child Input">
+        <div class="slds-p-around_medium">
+            <lightning-input label="First Name" placeholder="Enter First Name..." value={firstNmae} onchange={changeFirstName}></lightning-input>
+        </div>
+        <div class="slds-p-around_medium">
+            <lightning-input label="Last Name" placeholder="Enter Last Name..." value={lastNmae} onchange={changeLastName}></lightning-input>
+        </div>
+        <lightning-button label="Create Event" icon-name="utility:upload" onclick={btnHandler}></lightning-button>
+    </lightning-card>
+</template>

@@ -1,0 +1,50 @@
+<template>
+    <lightning-card title ="Quiz App In LWC">
+        <div class ="slds-m-around_medium">
+            Here is the quiz
+            <form>
+            <template for:each={myQuestions} for:item="quiz">
+                <div key={quiz.id} class="slds-m-bottom_medium">
+                    <div>
+                        <strong>{quiz.id} {quiz.question}</strong>
+                    </div>
+                    <div class="slds-grid slds-gutters slds-p-around_medium">
+                        <div class ="slds-col">
+                            <input type="radio" name={quiz.id} value="a" onchange={changeHandler}/>
+                            {quiz.answers.a}
+                        </div>
+                        <div class="slds-col">
+                            <input type="radio" name={quiz.id} value="b" onchange={changeHandler}/>
+                            {quiz.answers.b}
+                        </div>
+                          <div class="slds-col">
+                            <input type="radio" name={quiz.id} value="c" onchange={changeHandler}/>
+                            {quiz.answers.c}
+                          </div>
+                        </div>
+                </div>
+            </template>
+            <lightning-button 
+            varient="brand" 
+            type="sumbit" 
+            label="Sumbit"
+            title="Sumbit Quiz"
+            class="slds-m-around_small"
+            disabled={allNotSelected}
+            onclick={sumbitHandler}></lightning-button>
+            <lightning-button 
+            varient="brand" 
+            type="reset" 
+            label="Reset"
+            title="Reset Quiz"
+            class="slds-m-around_small"
+            onclick={rejectHandler}></lightning-button>
+        </form>
+        </div>
+        <template if:true ={isSubmitted}>
+            <div class={isScoreFull}>Total Correct Answer is {correctAnswers} out of {myQuestions.length}</div>
+            <!--to keep the above div tag class dyanmic(colurfull answer based on numbers
+                we use getter and setter)-->
+        </template>
+    </lightning-card>
+</template>

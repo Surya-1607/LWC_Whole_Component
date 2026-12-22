@@ -1,0 +1,28 @@
+<template>
+    <lightning-card title="Get Picklist Value by Recor Type">
+        <div class="slds-p-around_small">
+            <template if:true ={ratingOptions}>
+               <lightning-combobox
+                name="rating"
+                label="Rating"
+                value={selectedRating}
+                placeholder="Select Rating"
+                options={ratingOptions}
+                onchange={handleChange}>
+            </lightning-combobox>
+            </template>
+            <template if:true ={industryOptions}>
+               <lightning-combobox
+                name="industry"
+                label="Industry"
+                value={selectedIndustry}
+                placeholder="Select Industry"
+                options={industryOptions}
+                onchange={handleChange}>
+            </lightning-combobox>
+            </template>
+        </div>
+           <p>Selected Industry Info: {selectedIndustry}</p>
+           <p>Selected Rating Info: {selectedRating}</p>
+    </lightning-card>
+</template>

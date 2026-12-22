@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="Render Multiple Temaplte" icon-name="custom:custom14">
+        <div class="slds-var-m-around_medium"> <!--within lightning card we add margin by use of div tag-->
+            <h2 class="slds-text-heading_medium slds-var-m-bottom_medium">Choose your option</h2>
+            <lightning-button
+            varient="destructive"
+            label="SignUp"
+            title="SignUp"
+            onclick={handleClick}
+            class="slds=m-left_x-small"></lightning-button>
+            <lightning-button
+            varient="success"
+            label="SignIn"
+            title="SignIn"
+            onclick={handleClick}
+            class="slds=m-left_x-small"></lightning-button>
+        </div>        
+    </lightning-card>
+</template>

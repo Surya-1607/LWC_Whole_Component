@@ -1,0 +1,11 @@
+<template>
+    <lightning-datatable
+                key-field="id"
+                data={wiredResult}
+                columns={columns}>
+        </lightning-datatable>
+        <br>
+    <lightning-button variant="brand" label="Previous" title="Primary action" disabled="true" onclick={getPreviousData} class="slds-m-left_x-small"></lightning-button>
+    <lightning-button variant="success" label="Next" title="Primary action" disabled="true" onclick={getNextData} class="slds-m-left_x-small"></lightning-button>
+    
+</template>

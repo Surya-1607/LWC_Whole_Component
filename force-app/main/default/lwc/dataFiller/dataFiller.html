@@ -1,0 +1,19 @@
+<template>
+    <lightning-card>
+        <h1>Data Filler</h1>
+        <div>
+        <lightning-input label="Name" value={name} onchange={handleChange}></lightning-input>
+        <lightning-input label="Phone1" value={phone1} onchange={handleChange}></lightning-input>
+    <lightning-input
+        type="phone"
+        data-element="phone"
+        label="Phone"
+        value={phone}>
+    </lightning-input>
+</div>
+    <div>
+    <lightning-button label="Pass Data" onclick={passData} ></lightning-button>
+    </div>
+</lightning-card>
+<c-person-table data={name}></c-person-table>
+</template>

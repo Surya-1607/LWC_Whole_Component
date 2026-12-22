@@ -1,0 +1,23 @@
+<template>
+    <lightning-card title="Add Input Value" icon-name="utility:add">
+        <div class="slds-m-around_medium">
+            <lightning-input 
+                type="text" 
+                label="Enter Value" 
+                value={firstValue} 
+                onchange={handleInputChange}>
+            </lightning-input>
+
+            <lightning-button 
+                label="Add" 
+                variant="brand" 
+                class="slds-m-top_small"
+                onclick={sendMessage}>
+            </lightning-button>
+
+            <template if:true={isAdded}>
+                <p class="slds-m-top_medium">First Value: {secondValue}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

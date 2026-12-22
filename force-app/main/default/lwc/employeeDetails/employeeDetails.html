@@ -1,0 +1,141 @@
+<template>
+    <!-- Form for creating records -->
+    <template if:true={showCreateForm}>
+        <div class="frame">
+            <lightning-card title="Add Employee" icon-name="action:user">
+                <lightning-button label="Show Employees" variant="brand" icon-name="utility:list" icon-position="right"
+                    onclick={showListView} slot="actions"></lightning-button>
+                <lightning-record-edit-form object-api-name="Employee__c">
+                    <div class="addEmp">
+
+                        <form>
+                            <lightning-input label="Name" onchange={handleChanges}
+                            placeholder="Please Enter Employee's Name" required class="labelMargin"></lightning-input>
+
+                            <lightning-input label="Company Name" onchange={handleChanges}
+                            placeholder="Please Enter Employee's Company Name" required class="labelMargin"></lightning-input>
+
+                            <lightning-input label="Email" onchange={handleChanges} type="email"
+                            placeholder="Please Enter Employee's Email" required class="labelMargin"></lightning-input>
+
+                            <lightning-input label="Primary Skill" onchange={handleChanges}
+                            placeholder="Please Enter Employee's Main Skill" required class="labelMargin"></lightning-input>
+
+                            <lightning-input label="Secondary Skill" onchange={handleChanges}
+                            placeholder="Please Enter Employee's secondary Skill" class="labelMargin"></lightning-input>
+
+                            <lightning-input label="Experience" onchange={handleChanges} type="number"
+                            placeholder="Please Enter Employee's Experience" required class="labelMargin"></lightning-input>
+
+                            <lightning-textarea label="Comments" onchange={handleChanges}
+                            placeholder="Any Comments" class="labelMargin"></lightning-textarea>
+                            
+                            <div class="btn">
+
+                                <lightning-button class="btn-1" label="Add Employee" variant="brand" 
+                                onclick={createEmployee}></lightning-button>
+
+                                <lightning-button class="btn-1" label="Reset" variant="destructive" 
+                                onclick={clear}></lightning-button>
+
+                            </div>
+                        </form>
+
+                    </div>
+
+                </lightning-record-edit-form>
+            </lightning-card>
+        </div>
+    </template>
+
+    <!-- Template to show the list of records -->
+    <template if:true={showList}>
+
+        <template if:true={employee}>
+            <div class="frame">
+                <lightning-card title="Employee List">
+                    <lightning-button label="New Employee" variant="brand" icon-name="utility:new" icon-position="right"
+                        onclick={showFormView} slot="actions"></lightning-button>
+                    <div class="searchField">
+                        <lightning-input type = "search" onchange = {searchRecords} class = "slds-m-bottom_small" label = "Search" placeholder="Enter Employee Name">
+                        </lightning-input>
+                    </div>
+
+                    <div class="tableBorder">
+                        <lightning-datatable key-field="Id"
+                        data={employee.data}
+                        columns={columns}
+                        onrowaction={handleRowAction}
+                        onsave={handleSave}
+                        draft-values={draftValues}
+                        hide-checkbox-column="true"
+                        >
+
+                        </lightning-datatable>
+                    </div>
+                </lightning-card>
+            </div>
+        </template>
+
+        <!-- Modal for viewing record data -->
+        <template if:true={bShowModal}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                  <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Employee Detail</h2>
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <dl class="slds-list_horizontal slds-wrap">
+
+                        <dt class="slds-item_label slds-truncate" title="Emp_ID__c">Employee Id :</dt>
+                        <dd class="slds-item_detail slds-truncate">{record.Emp_ID__c}</dd>
+
+                        <dt class="slds-item_label slds-truncate" title="Name">Name :</dt>
+                        <dd class="slds-item_detail slds-truncate">{record.Name}</dd>
+
+                        <dt class="slds-item_label slds-truncate" title="Email__c">Email :</dt>
+                        <dd class="slds-item_detail slds-truncate">
+                            <lightning-formatted-email value={record.Email__c}>
+                            </lightning-formatted-email>
+                        </dd>
+
+                        <dt class="slds-item_label slds-truncate" title="Primary_Skill__c">Primary Skill :</dt>
+                        <dd class="slds-item_detail slds-truncate">{record.Primary_Skill__c}</dd>
+                        
+                        <dt class="slds-item_label slds-truncate" title="Secondary_Skill__c">Secondary Skill:</dt>
+                        <dd class="slds-item_detail slds-truncate">{record.Secondary_Skill__c}</dd>
+
+                        <dt class="slds-item_label slds-truncate" title="Experience__c">Experience :</dt>
+                        <dd class="slds-item_detail slds-truncate">{record.Experience__c}</dd>
+
+                        <dt class="slds-item_label slds-truncate" title="Company_Name__c">Company Name :</dt>
+                        <dd class="slds-item_detail slds-truncate">{record.Company_Name__c}</dd>
+
+                        <dt class="slds-item_label slds-truncate" title="Comments__c">Comments :</dt>
+                        <dd class="slds-item_detail slds-truncate">{record.Comments__c}</dd>
+
+                    </dl>
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeModal}>Cancel</button>
+                </footer>
+            </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+            
+         </template>
+        
+
+    </template>
+    
+</template>

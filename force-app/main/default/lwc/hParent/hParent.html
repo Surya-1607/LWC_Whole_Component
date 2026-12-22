@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title="Parent Card">
+        <c-h-child>Name:{itemName}</c-h-child>
+    </lightning-card>
+   <!-- <div>Name:{itemName}</div>-->
+    <lightning-button varient="brand" label="Sumbit" onclick={handleClick}></lightning-button>
+    <div class="slds-m-around_medium">
+        Value From Child :  {msg}
+        <c-h-child onmycustomevent={handleCustomEvent}></c-h-child>
+    </div>
+</template>

@@ -1,0 +1,19 @@
+<template>
+    <lightning-card label="Lazy Loading">
+        <div class="table-container">
+            <lightning-datatable
+                key-field="Id"
+                columns={column}
+                data={oppdata}
+                show-row-number-column
+                enable-infinite-loading
+                onloadmore={loadMoreData}
+            >
+            </lightning-datatable>
+        
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text ='Loading'></lightning-spinner>
+        </template>
+        </div>
+    </lightning-card>
+</template>

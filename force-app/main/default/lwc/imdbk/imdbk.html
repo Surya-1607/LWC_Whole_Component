@@ -1,0 +1,52 @@
+<template>
+    <lightning-card>
+        <div class="slds-m-around_medium">
+            <lightning-input
+            type="text"
+            label="Input"
+            value={searchText}
+            lwc:ref="searchInput"
+            ></lightning-input>
+        </div>
+        <div class="slds-m-around_medium">
+            <lightning-button
+            name="SEARCH"
+            label="Search"
+            variant="brand"
+            onclick={searchHandler}></lightning-button>
+           
+        </div>
+        
+     
+    <template if:true={error}>
+        <p>Error: {error}</p>
+    </template>
+    <template if:true={movies}>
+        <ul>
+            <template for:each={movies} for:item="movie">
+                <li key={movie.imdbID}>
+                    <h2>{movie.Title} ({movie.Year})</h2>
+                    <img src={movie.Poster} alt={movie.Title} />
+                    <p>Type: {movie.Type}</p>
+                </li>
+            </template>
+        </ul>
+    </template>
+
+
+
+
+        <lightning-layout multiple-rows>
+                    <template for:each={movies} for:item="movie">
+                        <lightning-layout-item size="3" key={movie.imdbID} class="slds-m-around_medium slds-box">
+                            <img src={movie.Poster} class="movie-image" alt="No image found" />
+                            <div class="slds-p-around_x-small">
+                                <p class="slds-text-heading_medium slds-p-bottom_small">{movie.Title}</p>
+                                <span class="slds-badge">{movie.Year}</span>
+                                
+                            </div>
+                        </lightning-layout-item>
+                    </template>
+                </lightning-layout>
+    </lightning-card>
+</template>

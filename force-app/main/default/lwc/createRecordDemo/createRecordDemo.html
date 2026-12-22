@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Create record form Demo">
+        <div class="slds-p-around_medium">
+            <form class="createForm">
+                <lightning-input label ="First Name" name="firstName" onchange={handleChange} class="slds-m-bottom_x-small"></lightning-input>
+                <lightning-input label ="Last Name" name="lastName" onchange={handleChange} class="slds-m-bottom_x-small"></lightning-input>
+                <lightning-input type="email" label ="Email" name="email" onchange={handleChange} class="slds-m-bottom_x-small"></lightning-input>
+                <lightning-input label ="Title" name="title" onchange={handleChange} class="slds-m-bottom_x-small"></lightning-input>
+                <lightning-input type="tel" label ="Phone" name="phone" onchange={handleChange} class="slds-m-bottom_x-small"></lightning-input>
+                <lightning-button variant="brand" label="Create Contact" onclick={createContact}></lightning-button>
+            </form>
+        </div>
+    </lightning-card>
+</template>

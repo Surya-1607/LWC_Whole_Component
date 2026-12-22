@@ -1,0 +1,21 @@
+<template>
+    <lightning-combobox
+            name="progress"
+            label="Car Name"
+            value={value}
+            placeholder="Select the Car Model"
+            options={carModelOptions}
+            onchange={handleChange} ></lightning-combobox>
+
+    <lightning-combobox
+            name="progress1"
+            label="Car Variant"
+            value={carVariant}
+            placeholder="Select Car Variant"
+            options={carVariantData}
+            onchange={handleCarVariantChange} ></lightning-combobox>
+
+         <p><br></p>
+    <lightning-button variant="brand" label="Get Final Price" title="Primary action" onclick={getFinalPrice} class="slds-m-left_x-small"></lightning-button>
+
+</template>

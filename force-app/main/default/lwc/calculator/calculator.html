@@ -1,0 +1,50 @@
+<template>
+    <lightning-card>
+        <div class="slds-m-around_medium">
+            <lightning-input
+            type="text"
+            label="Input"
+            value={summary}
+            onchange={onchangeHandler}></lightning-input>
+        </div>
+        <template if:true={isAdd} >
+            <div class="slds-m-around_medium">Summary : {oldSummay} + {summary}</div>  
+        </template>
+        <template else if:true={isSub} >
+            <div class="slds-m-around_medium">Summary : {oldSummay} - {summary}</div>  
+        </template>
+        <template else if:true={isMul} >
+            <div class="slds-m-around_medium">Summary : {oldSummay} * {summary}</div>  
+        </template>
+        <template else if:true={isDiv} >
+            <div class="slds-m-around_medium">Summary : {oldSummay} / {summary}</div>  
+        </template>
+        <template else>
+            <div class="slds-m-around_medium">Summary : {oldSummay}</div>  
+        </template>
+        
+        <div class="slds-m-around_medium">
+            <lightning-button
+            name="ADD"
+            label="ADD"
+            variant="brand"
+            onclick={opHandler}></lightning-button>
+            <lightning-button
+            name="SUB"
+            label="SUBSTRACT"
+            variant="brand"
+            onclick={opHandler}></lightning-button>
+            <lightning-button
+            name="MUL"
+            label="MULTIPLY"
+            variant="brand"
+            onclick={opHandler}></lightning-button>
+            <lightning-button
+            name="DIV"
+            label="DIVIDE"
+            variant="brand"
+            onclick={opHandler}></lightning-button>
+        </div>
+        <div>Result :{res}</div>
+    </lightning-card>
+</template>
